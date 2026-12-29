@@ -88,7 +88,7 @@ public sealed class GenericTextInputMenu : IClickableMenu
         {
             b.Draw(Game1.fadeToBlackRect, Game1.graphics.GraphicsDevice.Viewport.Bounds, Color.Black * 0.75f);
         }
-        if (title is not null) SpriteText.drawStringWithScrollCenteredAt(b, title, Game1.uiViewport.Width / 2, Game1.uiViewport.Height / 2 - 128, title);
+        if (!string.IsNullOrWhiteSpace(title)) SpriteText.drawStringWithScrollCenteredAt(b, title, Game1.uiViewport.Width / 2, Game1.uiViewport.Height / 2 - 128, title);
         textBox.Draw(b);
         Color buttonColour = textBox.Text.Length >= minLength ? Color.White : Color.White * 0.4f;
         doneInputButton.draw(b, buttonColour, 1f);
@@ -179,6 +179,7 @@ public sealed class GenericTextInputMenu : IClickableMenu
                 currEvent.eventCommands[i] = TokenParser.ParseText(currEvent.eventCommands[i]);
             }
 
+            // TODO: This will need attention in 1.6.16 since it will be changing how menus in events work WRT pausing the event.
             currEvent.CurrentCommand++;
         }
         else Game1.activeClickableMenu = null;
