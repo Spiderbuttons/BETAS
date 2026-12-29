@@ -8,7 +8,7 @@ namespace BETAS.TokenizableStrings;
 
 public static class TKToken
 {
-    /// <summary>When given a key, returns the value of that key in the farm's mod data.</summary>
+    /// <summary>When given the name of a token and its arguments, constructs a literal tokenizable string string.</summary>
     /// <inheritdoc cref="T:StardewValley.TokenizableStrings.TokenParserDelegate" />
     [TKString("Token")]
     public static bool Parse(string[] query, out string? replacement, Random random, Farmer player)
@@ -17,6 +17,12 @@ public static class TKToken
             !ArgUtility.TryGetOptionalRemainder(query, 2, out var args))
         {
             return TokenParser.LogTokenError(query, error, out replacement);
+        }
+
+        if (string.IsNullOrWhiteSpace(args))
+        {
+            replacement = $"[{token}]";
+            return true;
         }
         
         replacement = $"[{token} {args}]";
